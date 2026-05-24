@@ -1,0 +1,32 @@
+.app {
+  padding: 1.5rem;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.app-header h1 {
+  font-size: 1.75rem;
+  margin: 0 0 0.5rem;
+}
+
+.app-header p {
+  color: var(--text);
+  margin: 0;
+  font-size: 0.9375rem;
+}
+
+.app-main {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* هدر دمو + padding — فاصله از بالای viewport تا شروع جدول */
+.app-main .ddt {
+  --ddt-viewport-offset: 6rem;
+}
