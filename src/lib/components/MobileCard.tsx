@@ -1,7 +1,9 @@
-import type { EnumLabelsMap, GridColumn, GridRow } from '../types'
+import type { RowAppearanceVariant } from '../appearance/types'
 import type { MobileCardHeaderConfig, RenderMobileStatusBadgeFn } from '../mobile/types'
+import type { EnumLabelsMap, GridColumn, GridRow } from '../types'
 import { getFormattedField, getJoinedRowValue } from '../mobile/getRowDisplayValues'
 import { getRowValue } from '../utils/getRowValue'
+import { toPersianNumber } from '../utils/toPersianNumber'
 import { DefaultStatusBadge } from './DefaultStatusBadge'
 
 interface MobileCardProps {
@@ -11,6 +13,7 @@ interface MobileCardProps {
   cardFields: GridColumn[]
   enumLabels?: EnumLabelsMap
   renderStatusBadge?: RenderMobileStatusBadgeFn
+  appearanceVariant?: RowAppearanceVariant
   onOpen: () => void
 }
 
@@ -32,6 +35,7 @@ export function MobileCard({
   cardFields,
   enumLabels,
   renderStatusBadge: RenderStatus = DefaultStatusBadge,
+  appearanceVariant,
   onOpen,
 }: MobileCardProps) {
   const id = getRowValue(row, header.idColumn)
@@ -52,9 +56,16 @@ export function MobileCard({
   const meta = metaCol ? getFormattedField(row, metaCol, enumLabels) : null
   const statusValue = statusCol ? getRowValue(row, statusCol) : undefined
 
+  const cardClass = [
+    'ddt-card',
+    appearanceVariant && `ddt-card--appearance-${appearanceVariant}`,
+  ]
+    .filter(Boolean)
+    .join(' ')
+
   return (
     <article
-      className="ddt-card"
+      className={cardClass}
       role="button"
       tabIndex={0}
       onClick={onOpen}
@@ -76,7 +87,9 @@ export function MobileCard({
                 enumLabels={enumLabels}
               />
             )}
-            <span className="ddt-card__id">{id != null ? String(id) : '—'}</span>
+            <span className="ddt-card__id">
+              {id != null ? toPersianNumber(String(id)) : '—'}
+            </span>
           </div>
           {title && title !== '—' && (
             <div className="ddt-card__title">{title}</div>

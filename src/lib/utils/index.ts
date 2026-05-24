@@ -1,6 +1,6 @@
 export { getPaginationRange } from './getPaginationRange'
 export type { PaginationItem } from './getPaginationRange'
-export { toPersianNumber } from './toPersianNumber'
+export { toLatinNumber, toPersianNumber } from './toPersianNumber'
 export { toDataKey } from './columnKey'
 export { formatCellValue } from './formatCellValue'
 export { getEnumFilterOptions } from './getEnumFilterOptions'

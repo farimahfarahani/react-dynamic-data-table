@@ -7,6 +7,7 @@ import {
   type CSSProperties,
 } from 'react'
 import { createPortal } from 'react-dom'
+import { toPersianNumber } from '../utils/toPersianNumber'
 import { formatJalaliDate, parseJalaliDate, todayJalali } from './calendarUtils'
 import { CalendarIcon, CloseIcon } from './icons'
 import { PersianDatePickerCalendar } from './PersianDatePickerCalendar'
@@ -104,7 +105,7 @@ export function PersianDatePicker({
     }
   }, [isOpen])
 
-  const label = value || placeholder
+  const label = value ? toPersianNumber(value) : placeholder
   const rootClass = [
     'ddt-pdp',
     error ? 'ddt-pdp--error' : '',

@@ -32,7 +32,12 @@ export function ColumnFilters({
     <tr className="ddt-filters ddt-table__filter-row">
       {leadingCell}
       {columns.map((col) => (
-        <th key={col.Column} className="ddt-filters__cell">
+        <th
+          key={col.Column}
+          className="ddt-filters__cell"
+          data-type={col.Type}
+          data-column={col.Column}
+        >
           <ColumnFilterControl
             column={col}
             value={filterValues[col.Column] ?? ''}

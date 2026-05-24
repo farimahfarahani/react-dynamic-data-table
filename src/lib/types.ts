@@ -48,10 +48,15 @@ import type {
   ResolveColumnFilterFn,
 } from './filters/types'
 import type { ExpandableRowConfig } from './expandable/types'
+import type { RowAppearanceInput } from './appearance/types'
 import type {
   MobileCardLayoutConfig,
   RenderMobileStatusBadgeFn,
 } from './mobile/types'
+import type {
+  RenderRowActionsFn,
+  RenderRowExpandContentFn,
+} from './row-actions/types'
 
 export type {
   ColumnFilterConfig,
@@ -70,11 +75,27 @@ export type {
 } from './expandable/types'
 
 export type {
+  RowAppearanceApplyTo,
+  RowAppearanceConfig,
+  RowAppearanceInput,
+  RowAppearanceVariant,
+  ResolveRowAppearanceFn,
+  ResolvedRowAppearance,
+} from './appearance/types'
+
+export type {
   MobileCardHeaderConfig,
   MobileCardLayoutConfig,
   MobileStatusBadgeProps,
   RenderMobileStatusBadgeFn,
 } from './mobile/types'
+
+export type {
+  RowActionsRenderProps,
+  RowExpandContentRenderProps,
+  RenderRowActionsFn,
+  RenderRowExpandContentFn,
+} from './row-actions/types'
 
 export interface DynamicDataTableProps<TRow extends GridRow = GridRow> {
   response: GridResponse<TRow> | null
@@ -105,6 +126,11 @@ export interface DynamicDataTableProps<TRow extends GridRow = GridRow> {
   mobileLayout?: MobileCardLayoutConfig | false
   mobileBreakpoint?: string
   renderStatusBadge?: RenderMobileStatusBadgeFn
+  /**
+   * Frontend-driven row/cell/badge coloring from a row field or custom resolver.
+   * @example booleanRowAppearance('IsPayed', { true: 'success', false: 'danger' })
+   */
+  rowAppearance?: RowAppearanceInput
   onClearFilters?: () => void
   /**
    * Desktop expand row below each record.
@@ -112,6 +138,12 @@ export interface DynamicDataTableProps<TRow extends GridRow = GridRow> {
    * `{ fields: [...] }` = manual list; those columns are hidden from the main table.
    */
   expandableRow?: ExpandableRowConfig | false
+  /**
+   * Desktop only — extra icon(s) beside «اطلاعات بیشتر».
+   * Use `renderRowExpandContent` for a second open/close panel below the row.
+   */
+  renderRowActions?: RenderRowActionsFn<TRow>
+  renderRowExpandContent?: RenderRowExpandContentFn<TRow>
 }
 
 export interface UseServerGridOptions<TRow extends GridRow = GridRow> {
@@ -122,7 +154,10 @@ export interface UseServerGridOptions<TRow extends GridRow = GridRow> {
   renderColumnFilter?: RenderColumnFilterFn
   mobileLayout?: MobileCardLayoutConfig | false
   renderStatusBadge?: RenderMobileStatusBadgeFn
+  rowAppearance?: RowAppearanceInput
   expandableRow?: ExpandableRowConfig | false
+  renderRowActions?: RenderRowActionsFn<TRow>
+  renderRowExpandContent?: RenderRowExpandContentFn<TRow>
 }
 
 export interface UseServerGridResult<TRow extends GridRow = GridRow> {
@@ -150,7 +185,10 @@ export interface UseServerGridResult<TRow extends GridRow = GridRow> {
     | 'renderColumnFilter'
     | 'mobileLayout'
     | 'renderStatusBadge'
+    | 'rowAppearance'
     | 'onClearFilters'
     | 'expandableRow'
+    | 'renderRowActions'
+    | 'renderRowExpandContent'
   >
 }

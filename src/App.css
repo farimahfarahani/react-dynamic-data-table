@@ -1,23 +1,22 @@
 .app {
-  padding: 1.5rem;
+  padding: 1.25rem clamp(1rem, 3vw, 2rem) 2rem;
   max-width: 100%;
   box-sizing: border-box;
+  min-height: 100svh;
+  background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
 }
 
 .app-header {
   text-align: center;
-  margin-bottom: 2rem;
+  margin-bottom: 1.25rem;
 }
 
 .app-header h1 {
-  font-size: 1.75rem;
-  margin: 0 0 0.5rem;
-}
-
-.app-header p {
-  color: var(--text);
+  font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+  font-weight: 700;
   margin: 0;
-  font-size: 0.9375rem;
+  letter-spacing: -0.02em;
+  color: #0f172a;
 }
 
 .app-main {
@@ -26,7 +25,14 @@
   max-width: 100%;
 }
 
-/* هدر دمو + padding — فاصله از بالای viewport تا شروع جدول */
 .app-main .ddt {
-  --ddt-viewport-offset: 6rem;
+  --ddt-viewport-offset: 5.5rem;
+  --ddt-font: 'Segoe UI', Tahoma, system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+
+  .app-header h1 {
+    color: #f1f5f9;
+  }
 }

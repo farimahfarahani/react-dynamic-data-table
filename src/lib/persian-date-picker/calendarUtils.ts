@@ -1,3 +1,4 @@
+import { toLatinNumber } from '../utils/toPersianNumber'
 import { ensurePersianMoment } from './momentConfig'
 
 export type CalendarPlacement = 'above' | 'below'
@@ -13,7 +14,7 @@ export function parseJalaliDate(value: string | null | undefined): {
 } | null {
   if (!value?.trim()) return null
   const moment = ensurePersianMoment()
-  const parsed = moment(value.trim(), 'jYYYY/jMM/jDD', true)
+  const parsed = moment(toLatinNumber(value.trim()), 'jYYYY/jMM/jDD', true)
   if (!parsed.isValid()) return null
   return { year: parsed.jYear(), month: parsed.jMonth() }
 }

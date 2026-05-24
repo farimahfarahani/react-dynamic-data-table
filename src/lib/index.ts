@@ -1,5 +1,14 @@
 export { DynamicDataTable } from './components/DynamicDataTable'
 export {
+  AppearanceStatusBadge,
+  booleanRowAppearance,
+  createStatusBadgeFromRowAppearance,
+  getRowAppearanceApplyTo,
+  isRowAppearanceConfig,
+  normalizeRowAppearanceKey,
+  resolveRowAppearance,
+} from './appearance'
+export {
   dateFilterForColumn,
   defaultResolveColumnFilter,
   selectFilterFromEnumLabels,
@@ -42,7 +51,17 @@ export type {
   MobileStatusBadgeProps,
   RenderColumnFilterFn,
   RenderMobileStatusBadgeFn,
+  RenderRowActionsFn,
+  RenderRowExpandContentFn,
+  RowActionsRenderProps,
+  RowExpandContentRenderProps,
   ResolveColumnFilterFn,
+  ResolveRowAppearanceFn,
+  ResolvedRowAppearance,
+  RowAppearanceApplyTo,
+  RowAppearanceConfig,
+  RowAppearanceInput,
+  RowAppearanceVariant,
   UseServerGridOptions,
   UseServerGridResult,
 } from './types'
@@ -54,6 +73,7 @@ export {
   getRowValue,
   getVisibleColumns,
   toDataKey,
+  toLatinNumber,
   toPersianNumber,
 } from './utils'
 export type { EnumFilterOption, PaginationItem } from './utils'

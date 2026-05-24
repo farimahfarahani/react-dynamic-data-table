@@ -287,6 +287,34 @@ useServerGrid({ fetchData, enumLabels, expandableRow })
 
 نمونه لیست دستی: `src/demo/expandableRowFields.ts`
 
+**آیکون و پنل اضافی (فقط در پروژه مصرف‌کننده — دسکتاپ):**
+
+```tsx
+const [openKey, setOpenKey] = useState<string | null>(null)
+
+useServerGrid({
+  fetchData,
+  expandableRow: 'extraColumns',
+  renderRowActions: ({ rowKey, isMoreExpanded, onToggleMore }) => (
+    <button
+      type="button"
+      className={`ddt-row-action ddt-row-action--more${openKey === rowKey ? ' ddt-row-action--active' : ''}`}
+      title="سرویس من"
+      onClick={() => {
+        if (isMoreExpanded) onToggleMore()
+        setOpenKey((k) => (k === rowKey ? null : rowKey))
+      }}
+    >
+      <MyIcon className="ddt-row-action__icon" />
+    </button>
+  ),
+  renderRowExpandContent: ({ row, rowKey }) =>
+    openKey === rowKey ? <MyCustomPanel row={row} /> : null,
+})
+```
+
+نمونه کامل: `src/demo/consumerRowActions.tsx`
+
 ---
 
 ### ۷. نمای موبایل (کارت + bottom sheet)
@@ -344,6 +372,63 @@ useServerGrid({
 
 ---
 
+### ۷. رنگ سطر / سلول از فرانت (`rowAppearance`)
+
+قانون سبز/قرمز (یا هر tone دیگر) را **در پروژهٔ مصرف‌کننده** تعریف می‌کنید؛ سرور فقط مقدار فیلد را می‌فرستد.
+
+| `applyTo` | اثر |
+|---------|-----|
+| `row` (پیش‌فرض) | پس‌زمینهٔ کل سطر دسکتاپ + کارت موبایل |
+| `cell` | فقط سلول همان ستون در دسکتاپ |
+| `badge` | pill وضعیت روی ستون + badge موبایل (با `statusColumn`) |
+
+**بولین — true سبز، false قرمز:**
+
+```tsx
+import {
+  useServerGrid,
+  booleanRowAppearance,
+  type RowAppearanceConfig,
+} from 'react-dynamic-data-table'
+
+const rowAppearance = booleanRowAppearance('IsPayed')
+
+// یا مپ دلخواه:
+const rowAppearanceCustom: RowAppearanceConfig = {
+  column: 'OrderEventState',
+  applyTo: 'badge',
+  valueMap: {
+    '7': 'success',
+    '4': 'danger',
+    '2': 'warning',
+  },
+}
+
+const { tableProps } = useServerGrid({
+  fetchData,
+  rowAppearance,
+  mobileLayout: {
+    header: { idColumn: 'License', statusColumn: 'IsPayed' },
+    cardFields: ['Amount'],
+  },
+})
+```
+
+**تابع آزاد** (هر نوع داده / منطق):
+
+```tsx
+rowAppearance: ({ row }) => {
+  const paid = row.isPayed ?? row.IsPayed
+  if (paid === true) return 'success'
+  if (paid === false) return 'danger'
+  return null
+}
+```
+
+**Helperها:** `booleanRowAppearance`, `resolveRowAppearance`, `createStatusBadgeFromRowAppearance`, `normalizeRowAppearanceKey`
+
+---
+
 ## `useServerGrid` — مرجع Hook
 
 ```tsx
@@ -367,6 +452,7 @@ const {
   renderColumnFilter,
   mobileLayout,
   renderStatusBadge,
+  rowAppearance,
   expandableRow,
 })
 ```
@@ -394,6 +480,7 @@ const {
 | `mobileLayout` | | config کارت موبایل |
 | `mobileBreakpoint` | | پیش‌فرض `768px` |
 | `renderStatusBadge` | | badge وضعیت روی کارت |
+| `rowAppearance` | | رنگ سطر/سلول/badge از فرانت |
 | `direction` | | `rtl` / `ltr` |
 
 ---
@@ -406,6 +493,9 @@ import {
   getRowValue,
   getVisibleColumns,
   toDataKey,
+  booleanRowAppearance,
+  resolveRowAppearance,
+  createStatusBadgeFromRowAppearance,
   getEnumFilterOptions,
   resolveMobileLayout,
   getExpandableColumnKeys,

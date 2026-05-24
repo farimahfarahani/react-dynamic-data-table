@@ -1,4 +1,5 @@
 import { useMemo, type CSSProperties } from 'react'
+import { createStatusBadgeFromRowAppearance } from '../appearance'
 import type { DynamicDataTableProps, GridRow } from '../types'
 import {
   getExpandableColumnKeys,
@@ -24,9 +25,12 @@ export function DynamicDataTable<TRow extends GridRow = GridRow>({
   resolveColumnFilter,
   renderColumnFilter,
   expandableRow,
+  renderRowActions,
+  renderRowExpandContent,
   mobileLayout,
   mobileBreakpoint = '768px',
   renderStatusBadge,
+  rowAppearance,
   direction = 'rtl',
   className = '',
   emptyMessage = 'داده‌ای یافت نشد',
@@ -56,8 +60,9 @@ export function DynamicDataTable<TRow extends GridRow = GridRow>({
     return fields.length > 0 ? fields : undefined
   }, [expandableRow, response, mainColumns, extraColumns])
 
-  const hasExpand =
+  const hasMoreExpand =
     expandableFields != null && expandableFields.length > 0
+  const hasActionCol = hasMoreExpand || renderRowActions != null
 
   const bodyResetKey = `${query.page ?? 0}-${query.pageSize ?? 10}-${rows.length}`
   const pageNumber = response?.pageNumber ?? (query.page ?? 0) + 1
@@ -84,7 +89,10 @@ export function DynamicDataTable<TRow extends GridRow = GridRow>({
   } as CSSProperties
 
   const filterContext = { enumLabels }
-  const expandHeaderCell = hasExpand ? (
+  const statusBadgeRenderer =
+    renderStatusBadge ??
+    (rowAppearance ? createStatusBadgeFromRowAppearance(rowAppearance) : undefined)
+  const expandHeaderCell = hasActionCol ? (
     <th className="ddt-expand-col" scope="col" aria-label="جزئیات" />
   ) : null
 
@@ -96,7 +104,7 @@ export function DynamicDataTable<TRow extends GridRow = GridRow>({
       data-initial-loading={isInitialLoading || undefined}
       data-fetching={isFetching || undefined}
       data-mobile={showMobile || undefined}
-      data-expandable={hasExpand || undefined}
+      data-expandable={hasActionCol || undefined}
     >
       {error && (
         <div className="ddt-error" role="alert">
@@ -114,7 +122,8 @@ export function DynamicDataTable<TRow extends GridRow = GridRow>({
             mobileLayout={mobileLayout}
             expandableSheetFields={expandableFields}
             enumLabels={enumLabels}
-            renderStatusBadge={renderStatusBadge}
+            renderStatusBadge={statusBadgeRenderer}
+            rowAppearance={rowAppearance}
             filterValues={filterValues}
             onFilterChange={onFilterChange}
             onClearFilters={onClearFilters}
@@ -135,7 +144,12 @@ export function DynamicDataTable<TRow extends GridRow = GridRow>({
                 <tr className="ddt-table__head-row">
                   {expandHeaderCell}
                   {columns.map((col) => (
-                    <th key={col.Column} scope="col" data-type={col.Type}>
+                    <th
+                      key={col.Column}
+                      scope="col"
+                      data-type={col.Type}
+                      data-column={col.Column}
+                    >
                       {col.Title}
                     </th>
                   ))}
@@ -149,7 +163,7 @@ export function DynamicDataTable<TRow extends GridRow = GridRow>({
                     resolveColumnFilter={resolveColumnFilter}
                     renderColumnFilter={renderColumnFilter}
                     leadingCell={
-                      hasExpand ? (
+                      hasActionCol ? (
                         <th className="ddt-expand-col ddt-filters__cell" />
                       ) : undefined
                     }
@@ -163,6 +177,9 @@ export function DynamicDataTable<TRow extends GridRow = GridRow>({
                   columns={columns}
                   expandableFields={expandableFields}
                   enumLabels={enumLabels}
+                  rowAppearance={rowAppearance}
+                  renderRowActions={renderRowActions}
+                  renderRowExpandContent={renderRowExpandContent}
                   loading={loading}
                   emptyMessage={emptyMessage}
                 />

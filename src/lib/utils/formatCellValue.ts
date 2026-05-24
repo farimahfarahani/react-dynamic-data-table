@@ -1,20 +1,26 @@
 import type { ColumnType, EnumLabelsMap, GridColumn } from '../types'
+import { toPersianNumber } from './toPersianNumber'
 
-const dateFormatter = new Intl.DateTimeFormat('fa-IR', {
+const intlLocale = 'fa-IR'
+const numberingSystem = 'arabext' as const
+
+const dateFormatter = new Intl.DateTimeFormat(intlLocale, {
   year: 'numeric',
   month: '2-digit',
   day: '2-digit',
+  numberingSystem,
 })
 
-const dateTimeFormatter = new Intl.DateTimeFormat('fa-IR', {
+const dateTimeFormatter = new Intl.DateTimeFormat(intlLocale, {
   year: 'numeric',
   month: '2-digit',
   day: '2-digit',
   hour: '2-digit',
   minute: '2-digit',
+  numberingSystem,
 })
 
-const priceFormatter = new Intl.NumberFormat('fa-IR')
+const priceFormatter = new Intl.NumberFormat(intlLocale, { numberingSystem })
 
 function formatByType(
   value: unknown,
@@ -57,5 +63,7 @@ export function formatCellValue(
   column: GridColumn,
   enumLabels?: EnumLabelsMap,
 ): string {
-  return formatByType(value, column.Type, column.EnumType, enumLabels)
+  const text = formatByType(value, column.Type, column.EnumType, enumLabels)
+  if (column.Type === 'boolean') return text
+  return toPersianNumber(text)
 }

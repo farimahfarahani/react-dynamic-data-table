@@ -1,6 +1,7 @@
 import type { EnumLabelsMap, GridColumn, GridRow } from '../types'
 import { formatCellValue } from '../utils/formatCellValue'
 import { getRowValue } from '../utils/getRowValue'
+import { toPersianNumber } from '../utils/toPersianNumber'
 
 export function getJoinedRowValue(
   row: GridRow,
@@ -15,7 +16,7 @@ export function getJoinedRowValue(
       const def = columnDefs?.find((c) => c.Column === col)
       return def
         ? formatCellValue(raw, def, enumLabels)
-        : String(raw)
+        : toPersianNumber(String(raw))
     })
     .filter(Boolean)
   return parts.length > 0 ? parts.join(' ') : '—'

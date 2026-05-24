@@ -10,6 +10,8 @@ import type {
   RenderMobileStatusBadgeFn,
 } from '../mobile/types'
 import { getFormattedField } from '../mobile/getRowDisplayValues'
+import { getRowAppearanceApplyTo, resolveRowAppearance } from '../appearance'
+import type { RowAppearanceInput } from '../appearance/types'
 import type { EnumLabelsMap, GridColumn, GridRow } from '../types'
 import { getRowValue } from '../utils/getRowValue'
 import { BottomSheet } from './BottomSheet'
@@ -26,6 +28,7 @@ interface MobileViewProps {
   expandableSheetFields?: GridColumn[]
   enumLabels?: EnumLabelsMap
   renderStatusBadge?: RenderMobileStatusBadgeFn
+  rowAppearance?: RowAppearanceInput
   filterValues: Record<string, string>
   onFilterChange?: (column: string, value: string) => void
   onClearFilters?: () => void
@@ -53,6 +56,7 @@ export function MobileView({
   expandableSheetFields,
   enumLabels,
   renderStatusBadge,
+  rowAppearance,
   filterValues,
   onFilterChange,
   onClearFilters,
@@ -77,6 +81,10 @@ export function MobileView({
   }, [expandableSheetFields, layoutSheetFields])
 
   const hasActiveFilters = Object.keys(filterValues).length > 0
+  const mobileCardAppearance =
+    rowAppearance && getRowAppearanceApplyTo(rowAppearance) === 'row'
+      ? rowAppearance
+      : undefined
 
   const sheetTitle = sheetRow
     ? String(
@@ -106,18 +114,26 @@ export function MobileView({
         ) : rows.length === 0 ? (
           <p className="ddt-empty">{emptyMessage}</p>
         ) : (
-          rows.map((row, index) => (
-            <MobileCard
-              key={getRowKey(row, index)}
-              row={row}
-              columnDefs={[...mainColumns, ...extraColumns]}
-              header={mobileLayout.header}
-              cardFields={cardFields}
-              enumLabels={enumLabels}
-              renderStatusBadge={renderStatusBadge}
-              onOpen={() => setSheetRow(row)}
-            />
-          ))
+          rows.map((row, index) => {
+            const appearance = mobileCardAppearance
+              ? resolveRowAppearance(mobileCardAppearance, row)
+              : null
+            return (
+              <MobileCard
+                key={getRowKey(row, index)}
+                row={row}
+                columnDefs={[...mainColumns, ...extraColumns]}
+                header={mobileLayout.header}
+                cardFields={cardFields}
+                enumLabels={enumLabels}
+                renderStatusBadge={renderStatusBadge}
+                appearanceVariant={
+                  appearance ? appearance.variant : undefined
+                }
+                onOpen={() => setSheetRow(row)}
+              />
+            )
+          })
         )}
       </div>
 

@@ -21,7 +21,10 @@ export function useServerGrid<TRow extends GridRow = GridRow>(
     renderColumnFilter,
     mobileLayout,
     renderStatusBadge,
+    rowAppearance,
     expandableRow,
+    renderRowActions,
+    renderRowExpandContent,
   } = options
 
   const [page, setPage] = useState(initialQuery?.page ?? 0)
@@ -140,8 +143,11 @@ export function useServerGrid<TRow extends GridRow = GridRow>(
       renderColumnFilter,
       mobileLayout,
       renderStatusBadge,
+      rowAppearance,
       onClearFilters: clearFilters,
       expandableRow,
+      renderRowActions,
+      renderRowExpandContent,
     }),
     [
       response,
@@ -159,8 +165,11 @@ export function useServerGrid<TRow extends GridRow = GridRow>(
       renderColumnFilter,
       mobileLayout,
       renderStatusBadge,
+      rowAppearance,
       clearFilters,
       expandableRow,
+      renderRowActions,
+      renderRowExpandContent,
     ],
   )
 
